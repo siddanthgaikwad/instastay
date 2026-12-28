@@ -1,160 +1,157 @@
-Hotel Booking Website - InstaStay
+# 🏨 InstaStay — Hotel Booking Platform
 
-Welcome to InstaStay, a modern hotel booking platform designed to provide seamless hotel search, booking, and payment experiences for users. This project is built using the MERN stack (MongoDB, Express.js, 
-React.js, Node.js) and integrates Stripe for payments and Cloudinary for image management.
+InstaStay is a full-stack MERN hotel booking platform built by **Gaikwad Siddanth**. It includes hotel discovery by destination/category, hotel detail pages, search, JWT authentication, wishlist/cart, booking/order flows, admin hotel/category management, Cloudinary image uploads, and Stripe-ready card payments.
 
-Table of Contents
+## 🌐 Live Demo
 
-  1.Project Overview
-  2.Features
-  3.Tech Stack
-  4.Installation & Setup
-  5.Usage
-  6.Folder Structure
-  7.API Endpoints
-  8.Deployment
-  9.Future Enhancements
-  10.Contributing
-  11.License
+- **Frontend:** https://instastay-frontend.vercel.app
+- **Backend API:** https://instastay-backend.vercel.app
+- **Example hotel:** https://instastay-frontend.vercel.app/product/deccan-pearl-suites
+- **Example category:** https://instastay-frontend.vercel.app/category/goa
 
+The live demo is seeded with demo hotels across Hyderabad, Goa, Bengaluru, Mumbai, Delhi and Jaipur so recruiters can immediately browse categories, open hotel details and test search/auth flows.
 
-Project Overview
+## ✨ Features
 
-InstaStay allows users to:
+- Browse popular hotels and destination categories
+- Hotel detail pages with 3 images, location, price, guests, nearby areas and facilities
+- Search hotels by title/description keywords
+- User signup/login with JWT authentication
+- Wishlist/cart flow
+- Booking and order history flow
+- Admin routes for creating categories and hotel posts
+- Cloudinary image upload support for hotel images
+- Stripe PaymentIntent integration code for card payments in test mode when Stripe test keys are configured
+- Responsive React UI with Bootstrap/CoreUI components
+- SPA routing on Vercel so direct hotel/category links refresh correctly
 
-  Browse hotels by city or destination
-    View hotel details and availability
-    Book rooms and make secure payments
-    Manage their bookings and view history
-    
-  The admin panel allows hotel owners or admins to:
-    Add, update, and delete hotels
-    View bookings and manage availability
-    
-  This platform is mobile-friendly and optimized for fast performance.
+## 🛠️ Tech Stack
 
-Features
-  User Authentication & Authorization (Signup/Login)
-  Search hotels by city, availability, or price
-  Detailed hotel page with images, amenities, and reviews
-  Secure payment integration with Stripe
-  Image management using Cloudinary
-  Responsive design for desktop and mobile
-  Admin panel to manage hotels and bookings
+- **Frontend:** React, Vite, React Router, Axios, Bootstrap, CoreUI, React Toastify
+- **Backend:** Node.js, Express, MongoDB Atlas, Mongoose, JWT, bcryptjs
+- **Media:** Cloudinary
+- **Payments:** Stripe
+- **Deployment:** Vercel frontend + Vercel backend, MongoDB Atlas database
 
-Tech Stack
-  Frontend: React.js, Bootstrap, CSS3  
-  Backend: Node.js, Express.js
-  Database: MongoDB (Atlas)
-  Authentication: JWT (JSON Web Tokens)
-  Payment Gateway: Stripe
-  Image Hosting: Cloudinary
-  Deployment: Vercel (Frontend), Render (Backend)
+## 📁 Project Structure
 
+```text
+instastay/
+├── backend/
+│   ├── index.js
+│   ├── package.json
+│   └── src/
+│       ├── config/        # MongoDB + Cloudinary config
+│       ├── controller/    # User, Post, Category, Booking, Order, Bug controllers
+│       ├── middlewares/   # JWT auth + admin middleware
+│       ├── models/        # User, Post, Category, Booking, Order models
+│       └── routes/        # API routes
+└── frontend/
+    ├── package.json
+    ├── vercel.json        # SPA rewrite for React Router
+    └── src/
+        ├── components/    # Navbar, hotel cards, categories, search, footer
+        ├── context/       # Auth, cart, search, booking context
+        └── pages/         # Home, login, signup, hotel details, cart, payment, admin
+```
 
-Installation & Setup
+## 🚀 Run Locally
 
-  1.Clone the repository:
-      git clone git https://github.com/siddanthgaikwad/instastay.git
-      cd InstaStay
-  2.Setup Backend:
-      cd backend
-      npm install
-      
-    Create a .env file and add:
+### 1. Clone
 
-      MONGO_URI=<Your MongoDB Atlas URI>
-      JWT_SECRET=<Your JWT Secret Key>
-      STRIPE_SECRET_KEY=<Your Stripe Secret Key>
-      CLOUDINARY_CLOUD_NAME=<Your Cloudinary Cloud Name>
-      CLOUDINARY_API_KEY=<Your Cloudinary API Key>
-      CLOUDINARY_API_SECRET=<Your Cloudinary API Secret>
+```bash
+git clone https://github.com/siddanthgaikwad/instastay.git
+cd instastay
+```
 
-    Start the backend server:
-      npm run dev
+### 2. Backend
 
-  3. Setup Frontend:
+```bash
+cd backend
+npm install
+cp .env.example .env
+npm run dev
+```
 
-     cd ../frontend
-     npm install
+Backend `.env`:
 
-     Update .env with:
-       VITE_BASE_URL=http://localhost:5000/api
-       VITE_BASE_STRIPE_PUBLIC_KEY=<Your Stripe Public Key>
+```env
+PORT=3000
+MONGODB_URI=mongodb+srv://<username>:<password>@<cluster>/<database>?retryWrites=true&w=majority
+JWT_SECRET=replace-with-a-long-random-secret
+STRIPE_SECRET_KEY=sk_test_replace_me
+CLOUDINARY_CLOUD_NAME=replace-me
+CLOUDINARY_API_KEY=replace-me
+CLOUDINARY_API_SECRET=replace-me
+NODE_ENV=development
+```
 
-    Start the frontend:
-      npm start
+### 3. Frontend
 
-Usage
+```bash
+cd ../frontend
+npm install
+cp .env.example .env
+npm run dev
+```
 
-  Navigate to the homepage to search for hotels
-  Click on a hotel to view details
-  Login/Signup to book rooms
-  Make payments via Stripe
-  Admin can log in to manage hotels and view bookings
+Frontend `.env`:
 
+```env
+VITE_BASE_URL=http://localhost:3000
+VITE_BASE_STRIPE_KEY=pk_test_replace_me
+```
 
-Folder Structure
+> `VITE_BASE_URL` should be the backend origin only, without `/api` at the end.
 
-  InstaStay/
-    │
-    ├── backend/             # Node.js + Express backend
-    │   ├── controllers/     # API controllers
-    │   ├── models/          # Mongoose models
-    │   ├── routes/          # API routes
-    │   ├── middlewares/     # Auth & error handling
-    │   └── server.js
-    │
-    ├── frontend/            # React frontend
-    │   ├── src/
-    │   │   ├── components/  # Reusable components
-    │   │   ├── pages/       # App pages
-    │   │   ├── context/     # Context API for state management
-    │   │   └── App.jsx
-    │   └── package.json
-    │
-    └── README.md
+## 🔌 Main API Endpoints
 
-API Endpoints
+### Auth
 
-  User Routes:
-    POST /api/auth/signup - Register user
-    POST /api/auth/login - Login user
-    GET /api/hotels - Get all hotels
-    GET /api/hotels/:id - Get hotel details
-    POST /api/bookings - Create a booking
+- `POST /auth/api/register`
+- `POST /auth/api/login`
+- `GET /auth/api/user-auth`
+- `GET /auth/api/admin-auth`
 
-  Admin Routes:
-    POST /api/hotels - Add a new hotel
-    PUT /api/hotels/:id - Update hotel
-    DELETE /api/hotels/:id - Delete hotel
-    GET /api/bookings - Get all bookings
+### Hotels / Posts
 
-Deployment
-  Frontend: Deployed on Vercel
-  Backend: Deployed on Render
-  Database: Hosted on MongoDB Atlas
+- `GET /api/post/get-all-posts`
+- `GET /api/post/get-post/:slug`
+- `GET /api/post/related-post/:pid/:cid`
+- `GET /api/post/search/:keyword`
+- `POST /api/post/create-post` — multipart form with exactly 3 `images`
+- `PUT /api/post/update-post/:id`
+- `DELETE /api/post/delete-post/:id`
 
+### Categories
 
-Future Enhancements
-  User reviews and ratings for hotels
-  Filter hotels by amenities, ratings, and price
-  Multi-language support
-  Email notifications for booking confirmations
-  Integration with Google Maps for hotel locations
+- `GET /api/category/get-category`
+- `GET /api/category/single-category/:slug`
+- `POST /api/category/create-category`
+- `PUT /api/category/update-category/:id`
+- `DELETE /api/category/delete-category/:id`
 
+### Booking / Orders
 
-Contributing
-  Contributions are welcome! Please follow these steps:
-  Fork the repository
-  Create a new branch (git checkout -b feature/your-feature)
-  Commit your changes (git commit -m "Add feature")
-  Push to the branch (git push origin feature/your-feature)
-  Open a pull request
+- `POST /api/payment/create-payment-intent`
+- `POST /api/payment/create-booking`
+- `PATCH /api/payment/update-availability`
+- `GET /api/payment/get-all-bookings`
+- `POST /api/order/create-order`
+- `GET /api/order/get-all-orders?user_id=<id>`
+- `GET /api/order/current-orders`
 
+## ☁️ Deployment Notes
 
-License
-  This project is licensed under the MIT License.
-  
-Preview 
-  https://insta-stay-topaz.vercel.app/
+- Frontend root directory on Vercel: `frontend`
+- Backend root directory on Vercel: `backend`
+- Frontend env: `VITE_BASE_URL`, `VITE_BASE_STRIPE_KEY`
+- Backend env: `MONGODB_URI`, `JWT_SECRET`, `STRIPE_SECRET_KEY`, `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`, `NODE_ENV`
+- Never commit real `.env` files or secret keys. Use `.env.example` files as templates.
+
+## 👤 Author
+
+**Gaikwad Siddanth**  
+GitHub: https://github.com/siddanthgaikwad  
+LinkedIn: https://www.linkedin.com/in/siddanthgaikwad  
+Portfolio: https://siddanthgaikwad.github.io/Personal_portfolio_website/
