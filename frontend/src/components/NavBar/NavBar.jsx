@@ -73,11 +73,11 @@ function NavBar() {
         <NavLink to="/activities" className={({isActive }) => `nav-item ${isActive ? "active" : ""}`}>
           Activities
         </NavLink>
-        <NavLink to="/about" className={({isActive }) => `nav-item ${isActive ? "active" : ""}`}>
-          about
+        <NavLink to="/About" className={({isActive }) => `nav-item ${isActive ? "active" : ""}`}>
+          About
         </NavLink>
-        <NavLink to="/contact-us" className={({isActive }) => `nav-item ${isActive ? "active" : ""}`}>
-          contact
+        <NavLink to="/Contact-us" className={({isActive }) => `nav-item ${isActive ? "active" : ""}`}>
+          Contact
         </NavLink>
         
       </div>
@@ -156,12 +156,12 @@ function NavBar() {
               <MdLocalActivity size={22} className="me-2 text-black" />
                 Activities
               </NavLink>
-              <NavLink to="/about" className="sideBar-item text-dark" onClick={handleSideBar}>
+              <NavLink to="/About" className="sideBar-item text-dark" onClick={handleSideBar}>
               <IoMdInformationCircle size={22} className="me-2" />
                 About
               </NavLink>
               
-                <NavLink to="/contact-us" className="sideBar-item text-dark" onClick={handleSideBar}>
+                <NavLink to="/Contact-us" className="sideBar-item text-dark" onClick={handleSideBar}>
               <IoMdContact size={22} className="me-2" />
                 Contact
               </NavLink>

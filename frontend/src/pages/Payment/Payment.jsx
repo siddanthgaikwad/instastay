@@ -24,6 +24,7 @@ function Payment(){
     const [titles, setTitle] = useState("");
     const [postId, setPostId] = useState([]);
     const [customerName, setCustomerName] = useState("");
+    useEffect(()=>{ if(auth?.user?.name && !customerName) setCustomerName(auth.user.name); },[auth?.user?.name]);
     const [customerAddress, setCustomerAddress] = useState({
         line1: "",
         city: "",
