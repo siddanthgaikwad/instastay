@@ -19,6 +19,8 @@ import CartPage from './pages/Cart/CartPage';
 import SearchPage from './pages/SearchPage/SearchPage';
 import CategoryDetails from './pages/CategoryDetails/CategoryDetails';
 import AllOrders from './pages/Admin/AllOrders/AllOrders';
+import AdminUsers from './pages/Admin/Users/Users';
+import AdminBugs from './pages/Admin/Bugs/Bugs';
 import Contact from './pages/Contact/Contact';
 import About from "./pages/About/About"
 import SydneyDetails from './pages/SydneyDetails/SydneyDetails';
