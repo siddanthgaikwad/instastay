@@ -13,8 +13,7 @@ import { Elements } from '@stripe/react-stripe-js';
 import { loadStripe} from '@stripe/stripe-js';
 import 'react-toastify/dist/ReactToastify.css';
 
-const stripeKey = import.meta.env.VITE_BASE_STRIPE_KEY;
-const stripePromise = stripeKey && stripeKey.startsWith('pk_') && stripeKey.length > 20 ? loadStripe(stripeKey) : Promise.resolve(null);
+const stripePromise = loadStripe(`${import.meta.env.VITE_BASE_STRIPE_KEY}`)
 createRoot(document.getElementById('root')).render(
   <AuthProvider>
   <CartProvider>
