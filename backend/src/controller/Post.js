@@ -98,7 +98,7 @@ export const createPostController = async (request, response) => {
     // console.error("CreatePost Error:", error);
     return response.status(500).json({
       message: "Something went wrong",
-      error: process.env.NODE_ENV === "development" ? error.message : undefined,
+      error: error.message,
     });
   }
 };

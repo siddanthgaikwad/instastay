@@ -46,6 +46,16 @@ app.get("/health",(request,response)=>{
     response.json({success: true, status: "ok"});
 });
 
+// Ensure MongoDB is connected before handling API requests (important on Vercel serverless)
+app.use(async (request, response, next) => {
+    try {
+        await connectToDb();
+        next();
+    } catch (error) {
+        response.status(503).json({success: false, message: "Database connection unavailable"});
+    }
+});
+
 // Routes
 app.use("/auth/api",authRoutes);
 app.use("/api/post",postRoutes);
