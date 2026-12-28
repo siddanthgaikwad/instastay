@@ -5,9 +5,7 @@ import jwt from "jsonwebtoken";
 import User from "../models/User.js";
 import mongoose from "mongoose";
 
-const stripe = new Stripe(
-    "REDACTED_STRIPE_KEY"
-);
+const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
 
 export const CreatePaymentIntentController = async (request, response)=>{
     try {
