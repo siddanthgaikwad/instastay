@@ -14,6 +14,8 @@ const Products = ()=>{
     const params = useParams();
     const [postDetails, setPostDetails] = useState(null);
     const [relatedProducts, setRelatedProducts] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [loadError, setLoadError] = useState("");
     const [cart, setCart] = useCart();
     const [auth, setAuth] = useAuth();
     const navigate = useNavigate();
@@ -26,18 +28,30 @@ const Products = ()=>{
     // console.log("Related Post : ",relatedPost);
 
     const handlePostDetails = async ()=>{
+        setLoading(true);
+        setLoadError("");
         try{
-            const response = await axios.get(`
-                ${
-                import.meta.env.VITE_BASE_URL}/api/post/get-post/${params.slug}`
+            const response = await axios.get(
+                `${import.meta.env.VITE_BASE_URL}/api/post/get-post/${params.slug}`
             );
             const post = response.data.post;
-            setPostDetails(response.data.post);
-            getRelatedProducts(post?._id,post?.category._id);
-        }   
+            if(!post){
+                setPostDetails(null);
+                setLoadError("Hotel not found. Please choose a hotel from the homepage.");
+                return;
+            }
+            setPostDetails(post);
+            if(post?._id && post?.category?._id){
+                getRelatedProducts(post._id, post.category._id);
+            }
+        }
         catch(error){
-            // console.log(error);
-            toast.error(error);
+            setPostDetails(null);
+            setLoadError("Could not load this hotel. Please check your connection and try again.");
+            toast.error("Could not load this hotel");
+        }
+        finally{
+            setLoading(false);
         }
     }
 
@@ -51,7 +65,7 @@ const Products = ()=>{
         }
         catch(error){
             // console.log(error);
-            toast.error(error);
+            toast.error("Could not load related hotels");
         }
     }
 
@@ -83,10 +97,26 @@ const Products = ()=>{
         }
     }
 
+    if(loading){
+        return(
+            <div className="d-flex flex-column align-items-center justify-content-center min-vh-100 gap-3">
+                <CSpinner />
+                <p>Loading hotel details...</p>
+            </div>
+        )
+    }
+
     if(!postDetails){
-        <div className="d-flex align-items-center justify-content-center min-vh-100">
-            <CSpinner />
-        </div>
+        return(
+            <div className="d-flex flex-column align-items-center justify-content-center min-vh-100 gap-3 text-center px-3">
+                <h1>Hotel unavailable</h1>
+                <p>{loadError || "This hotel could not be loaded."}</p>
+                <div className="d-flex gap-2">
+                    <button className="btn btn-primary" onClick={handlePostDetails}>Try again</button>
+                    <button className="btn btn-outline-primary" onClick={()=>navigate("/")}>Back to homepage</button>
+                </div>
+            </div>
+        )
     }
 
     return( 
@@ -206,7 +236,7 @@ const Products = ()=>{
                     <div className="custom-facilities-container">
                         <h2 className="custom-facilities-heading">Facilities</h2>
                         <ul className="custom-products-list">
-                            {postDetails?.facilities.flatMap((facility, idx) => 
+                            {postDetails?.facilities?.flatMap((facility, idx) => 
                                 facility 
                                     .split(",")
                                     .map((subFacility, subIdx) => (
