@@ -1,4 +1,4 @@
-import {Route,Routes} from 'react-router-dom';
+import {Navigate,Route,Routes} from 'react-router-dom';
 import NavBar from "./components/NavBar/NavBar";
 import Login from './pages/Login/Login';
 import SignUp from './pages/SignUp/SignUp';
@@ -41,6 +41,7 @@ function App(){
         <Route path="/signUp" element={<SignUp/>} />
         <Route path="/product/:slug" element={<ProductDetails />} />
         <Route path="/cart" element={<CartPage />} />
+        <Route path="/wishlist" element={<CartPage />} />
         <Route path="/search" element={<SearchPage />} />
         <Route path="/category/:slug" element={<CategoryDetails />} />
         <Route path="/contact-us" element={<Contact />} />
@@ -71,6 +72,7 @@ function App(){
         </Route>  
 
         
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
 
       <Advertisement />

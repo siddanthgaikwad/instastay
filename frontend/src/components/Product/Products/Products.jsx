@@ -160,7 +160,7 @@ const Products = ()=>{
                         disabled={!postDetails?.isAvailable}
                         onClick={handleAddToCart}
                     >
-                        Add to Wishlist
+                        Add to Cart
                     </button>
                 </div>
                 
