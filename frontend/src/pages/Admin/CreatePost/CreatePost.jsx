@@ -6,6 +6,7 @@ import { FaImage } from "react-icons/fa";
 import { toast } from "react-toastify";
 import MobileNavBar from "../MobileNavBar/MobileNavBar";
 import { CSpinner } from "@coreui/react"
+import {useAuth} from "../../../context/UserContext";
 
 const CreatePost = () => {
     const [title, setTitle] = useState("");
@@ -19,7 +20,7 @@ const CreatePost = () => {
     const [guest, setGuest] = useState("1");
     const [isAvailable, setIsAvailable] = useState(false)
     const [price, setPrice] = useState("");
-    const [isLoading, setIsLoading] = useState(false);
+    const [isLoading, setIsLoading] = useState(false); const [auth]=useAuth();
 
     console.log("All Categories : ", category);
 
@@ -62,11 +63,11 @@ const CreatePost = () => {
             !guest ||
             !price
         ) {
-            return toast.error("All fields are required.");
+            setIsLoading(false); return toast.error("All fields are required.");
         }
 
         if (images.length != 3) {
-            return toast.error("Please upload exactly 3 images.");
+            setIsLoading(false); return toast.error("Please upload exactly 3 images.");
         }
 
         const formData = new FormData();
@@ -85,15 +86,7 @@ const CreatePost = () => {
         });
 
         try {
-            await axios.post(
-                `${import.meta.env.VITE_BASE_URL}/api/post/create-post`,
-                formData,
-                // {
-                //     headers : {
-                //         "Content-Type" : "multipart/form-data",
-                //     },
-                // }
-            );
+            await axios.post(`${import.meta.env.VITE_BASE_URL}/api/post/create-post`,formData,{headers:{Authorization:`Bearer ${auth?.token}`}});
             setIsLoading(false);
             toast.success("Post created successfully!");
 
@@ -111,7 +104,7 @@ const CreatePost = () => {
         }
         catch (error) {
             console.error("Error creating post: ", error);
-            toast.error("Failed to create post.");
+            setIsLoading(false); toast.error(error?.response?.data?.message || "Failed to create post.");
         }
     };
 
@@ -263,7 +256,7 @@ const CreatePost = () => {
                     <div className="create-post-uploadImages-div">
                         <label className="d-flex align-items-center cursor-pointer">
                             <FaImage className="create-post-uploadImage-faImage" />
-                            <span>Uplaod Images (max 3)</span>
+                            <span>Upload Images (max 3)</span>
                             <input
                                 type="file"
                                 accept="image/*"
@@ -289,7 +282,7 @@ const CreatePost = () => {
                         type="submit"
                         className="create-post-submit-btn"
                     >
-                        Create Post
+                        {isLoading ? "Creating..." : "Create Hotel"}
                     </button>
                 </form>
                 {isLoading ?

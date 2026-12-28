@@ -4,6 +4,6 @@ import { requireSignIn } from "../middlewares/Auth.js";
 
 const app = express.Router();
 app.use(express.json());
-app.post("/report-bug",requireSignIn,bugPostController);
+app.post("/report-bug",bugPostController);
 
 export default app;

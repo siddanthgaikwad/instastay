@@ -69,6 +69,8 @@ function App(){
           <Route path="/admin/create-category" element={<CreateCategory />} />
           <Route path="/admin/all-post" element={<AllPosts />} />
           <Route path="/admin/all-booking" element={<AllOrders />} />
+          <Route path="/admin/users" element={<AdminUsers />} />
+          <Route path="/admin/bugs" element={<AdminBugs />} />
         </Route>  
 
         

@@ -6,12 +6,13 @@ export const bugPostController = async(request, response)=>{
 
         // Validate
         if(!name || !email || !bug){
-            response.status(400).json({
+            return response.status(400).json({
                 error: "All fields are required"
             });
         }
 
         const newBug = new Bug({
+            name,
             email,
             bug
         });
@@ -26,8 +27,7 @@ export const bugPostController = async(request, response)=>{
         // console.log("Bug report error : ",error);
         response.status(500).send({
             success : false,
-            error: "Error While reporting bug",
-            error,
+            error: error.message,
         })
     }
 }

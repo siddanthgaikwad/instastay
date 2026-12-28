@@ -14,7 +14,7 @@ function Banner() {
   const handleSearch = async (e) => {
     e.preventDefault();
     if (!search.keyword) {
-      alert("Please enter a keyword to search");
+      toast.error("Please enter a city or hotel to search");
       return;
     }
     try {
@@ -23,7 +23,7 @@ function Banner() {
         toast.error("Base URL not configured. Set VITE_BASE_URL in .env");
         return;
       }
-      const uri = `${base}/api/post/search/${search.keyword}`;
+      const uri = `${base}/api/post/search/${encodeURIComponent(search.keyword.trim())}`;
       console.log("request: ", uri);
       const data = await axios.get(uri);
       console.log("Response ", data);
@@ -31,7 +31,7 @@ function Banner() {
       navigate("/search");
     }
     catch (error) {
-      toast.error("Cannot search : ", error);
+      toast.error("Search failed. Please try again.");
     }
   }
   return (

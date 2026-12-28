@@ -52,7 +52,7 @@ const CartPage = ()=>{
         }
         catch(error){
             // console.log(error);
-            toast.error(error);
+            toast.error("Could not update cart.");
         }
     }
 
@@ -67,7 +67,7 @@ const CartPage = ()=>{
         }
         catch(error){
             // console.log(error);
-            toast.error(error);
+            toast.error("Could not update cart.");
             return "$0.00";
         }
     }
@@ -104,7 +104,7 @@ const CartPage = ()=>{
                                     {/* Product Info */}
                                     <div className="d-flex flex-column">
                                         <h3 className="product-title">{product?.title}</h3>
-                                        <p className="product-description">{product.description.substring(0,50)}...</p>
+                                        <p className="product-description">{(product.description || "").substring(0,50)}...</p>
                                     </div>
 
                                     {/* Product Price */}
@@ -116,7 +116,7 @@ const CartPage = ()=>{
                         })
                     ) : (
                         <div className="d-flex align-items-center justify-content-center">
-                            <h3 className="font-Raleway">Your Cart is Empty</h3>
+                            <div className="text-center"><h3 className="font-Raleway">Your Cart is Empty</h3><button className="btn btn-primary mt-3" onClick={()=>navigate("/discover")}>Discover hotels</button></div>
                         </div>
                     )
                 }

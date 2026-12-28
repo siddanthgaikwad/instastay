@@ -13,10 +13,8 @@ function Discover() {
     const [isLoading, setIsLoading] = useState(false);
     const navigate = useNavigate();
     // console.log("Posts : ",posts);
-    let filtered = searchValue ? (
-        (posts || []).filter(post => post?.title?.toLowerCase().includes(searchValue))
-    ) : (posts || []);
-    filtered = (filtered || []).sort(() => Math.random() - 0.5);
+    const query = searchValue.trim().toLowerCase();
+    const filtered = query ? (posts || []).filter(post => [post?.title,post?.hotelLocation,post?.description,post?.category?.name].join(" ").toLowerCase().includes(query)) : (posts || []);
 
     const fetchApi = async () => {
         try {
@@ -27,7 +25,7 @@ function Discover() {
         }
         catch (error) {
             // console.log("Discover Page error : ",error)
-            toast.error(error);
+            toast.error("Could not load hotels. Please try again.");
         }
         setIsLoading(false);
     }
@@ -47,7 +45,7 @@ function Discover() {
                     <input
                         type="search"
                         className="search-input"
-                        placeholder="Search here"
+                        placeholder="Search city, hotel or keyword"
                         onChange={(e) => setSearchValue(e.target.value)}
                         value={searchValue}
                     />
@@ -82,7 +80,7 @@ function Discover() {
                         onClick={() => navigate(`/product/${post?.slug}`)}
                     >
                         <img src={post?.images[0]} alt={post?.title} className="image" />
-                        <p>{post?.title}</p>
+                        <p>{post?.title}</p><p>{post?.hotelLocation}</p><p>${post?.price} / night</p>
                     </div>
                 ))}
             </div>

@@ -6,13 +6,14 @@ import {useAuth} from "../../context/UserContext";
 import { useLocation,useNavigate } from "react-router-dom";
 import {useState, useEffect} from "react";
 import axios from "axios";
+import {useCart} from "../../context/Cart";
 
 function Payment(){
     const stripe = useStripe();
     const elements = useElements();
     const location = useLocation();
     const [book, setBook] = useBook();
-    const [auth, setAuth] = useAuth();
+    const [auth, setAuth] = useAuth(); const [cart,setCart]=useCart(); const [stripeConfigured,setStripeConfigured]=useState(null);
     const navigate = useNavigate();
 
     // console.log("Token from payment page :",auth?.token);
@@ -35,6 +36,7 @@ function Payment(){
     // console.log("Post Id Array : ",postId);
     // console.log("Amount : ",amount);
 
+    useEffect(()=>{axios.get(`${import.meta.env.VITE_BASE_URL}/api/payment/config`).then(r=>setStripeConfigured(Boolean(r.data?.stripeConfigured))).catch(()=>setStripeConfigured(false));},[]);
     useEffect(() => {
         if(location?.state){
 
@@ -212,11 +214,32 @@ function Payment(){
         }
         catch(error){
             // console.error("Error processing payment:",error.message);
-            toast.error("Payment failed. Please try again.");
+            toast.error(error?.response?.data?.message || "Payment failed. Please try again.");
         }
         finally{
             setLoading(false);
         }
+    }
+    const handleDemoBooking = async (e) => {
+        e.preventDefault();
+        const user_id = auth?.user?.id;
+        if(!user_id){ toast.error("Please login to proceed."); navigate("/login"); return; }
+        if(!customerName || !customerAddress.line1 || !customerAddress.city || !customerAddress.country){ toast.error("Please fill out all the required fields."); return; }
+        if(!postId?.length || !amount){ toast.error("Please choose a hotel first."); navigate("/discover"); return; }
+        setLoading(true);
+        try{
+            const transactionId = `demo_${Date.now()}`;
+            await axios.post(`${import.meta.env.VITE_BASE_URL}/api/payment/create-booking`,{token:auth?.token,postId,bookingDate:new Date(),transactionId});
+            await axios.patch(`${import.meta.env.VITE_BASE_URL}/api/payment/update-availability`,{postId,isAvailable:false});
+            await axios.post(`${import.meta.env.VITE_BASE_URL}/api/order/create-order`,{user_id,title:titles,amount:Number(amount),customerName,postId,date:new Date()});
+            setCart([]); localStorage.removeItem("cart");
+            toast.success("Demo booking completed. No real payment was charged.");
+            navigate("/user/your-orders");
+        }catch(error){ toast.error(error?.response?.data?.message || "Demo booking failed. Please try again."); }
+        finally{ setLoading(false); }
+    };
+    if(!location?.state){
+        return <div className="payment-container text-center"><h1 className="payment-heading">Choose a hotel first</h1><p>Add a hotel to cart or click Check-In on a hotel page.</p><button className="btn btn-primary" onClick={()=>navigate("/discover")}>Discover hotels</button></div>;
     }
     return(
         <div className="payment-container">
@@ -238,7 +261,7 @@ function Payment(){
                 </p>
             </div>
 
-            <form onSubmit={handlePayment} className="payment-form">
+            <form onSubmit={stripeConfigured ? handlePayment : handleDemoBooking} className="payment-form">
                 <div className="form-group">
                     <label htmlFor="name">
                         Full Name 
@@ -310,17 +333,14 @@ function Payment(){
                         />
                     </div>
 
-                    <div className="form-group">
-                        <label htmlFor="card">Card Details</label>
-                        <CardElement id="card" className="card-element" />
-                    </div>
+                    {stripeConfigured ? <div className="form-group"><label htmlFor="card">Card Details</label><CardElement id="card" className="card-element" /></div> : <div className="alert alert-info">Stripe test payments are not configured yet. This demo checkout creates a booking/order without charging a card.</div>}
 
                     <button 
                         type="submit"
-                        disabled={!stripe || loading}
+                        disabled={loading || (stripeConfigured && !stripe)}
                         className={`submit-btn ${loading ? "btn-disabled" : ""}` }
                     >
-                        {loading ? "Processing..." : "Pay Now"}
+                        {loading ? "Processing..." : (stripeConfigured ? "Pay Now" : "Complete Demo Booking")}
                     </button>
                 
             </form>

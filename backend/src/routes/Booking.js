@@ -3,12 +3,14 @@ import express from "express";
 import {createBookingController, 
     CreatePaymentIntentController, 
     getBookingsController, 
-    searchBookingsController, 
+    searchBookingsController,
+    paymentConfigController, 
     updateAvailabilityController
 } from "../controller/Booking.js"
 
 const app = express.Router();
 
+app.get("/config",paymentConfigController);
 app.post("/create-payment-intent",CreatePaymentIntentController);
 app.patch("/update-availability",updateAvailabilityController);
 app.post("/create-booking",createBookingController);

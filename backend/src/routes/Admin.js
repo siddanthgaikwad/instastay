@@ -1,0 +1,11 @@
+import express from "express";
+import {requireSignIn,isAdmin} from "../middlewares/Auth.js";
+import {adminOverviewController,adminUsersController,adminBookingsController,adminOrdersController,adminBugsController} from "../controller/Admin.js";
+const app=express.Router();
+app.use(requireSignIn,isAdmin);
+app.get("/overview",adminOverviewController);
+app.get("/users",adminUsersController);
+app.get("/bookings",adminBookingsController);
+app.get("/orders",adminOrdersController);
+app.get("/bugs",adminBugsController);
+export default app;

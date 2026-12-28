@@ -32,8 +32,9 @@ function NavBar() {
   };
 
   const handleRedirect = () => {
-    // console.log("NavBar Auth test : ",auth);
-    if (auth?.user?.role === "admin") {
+    setIsDropDownOpen(false);
+    if (!auth?.user) { navigate("/login"); }
+    else if (auth?.user?.role === "admin") {
       navigate("/admin");
     } else {
       navigate("/user");
@@ -58,7 +59,7 @@ function NavBar() {
         className="d-flex align-items-center gap-2 custom-navBar-logo"
         onClick={() => navigate("/")}
       >
-        <img src={logo} alt="logo" className="ms-1" />
+        <span className="fw-bold fs-5">✈ InstaStay</span>
       </div>
 
       {/* NavBar<NavLinks */}
@@ -85,6 +86,7 @@ function NavBar() {
         className="d-flex align-items-center gap-2 position-relative"
         
       >
+        <FaHeart size={19} className="me-2 user-icon" title="Wishlist" onClick={() => navigate("/wishlist")} />
         <BsCart4
           size={20}
           className="me-2 user-icon"
@@ -102,7 +104,7 @@ function NavBar() {
           >
             <ul className="list-unstyled">
               <li className="drop-down-box-item" onClick={handleRedirect}>
-                Your Profile
+                {auth?.user ? (auth.user.role === "admin" ? "Admin Portal" : "Your Profile") : "Login / Sign Up"}
               </li>
               {auth?.user ? (
                 <div className="drop-down-box-item" onClick={handleLogout}>

@@ -13,6 +13,9 @@ const getStripe = () => {
     return new Stripe(key);
 };
 
+export const paymentConfigController = async (request,response)=>{
+    return response.json({success:true,stripeConfigured:Boolean(getStripe())});
+};
 export const CreatePaymentIntentController = async (request, response)=>{
     try {
         const {amount, currency, description, customerName, customerAddress} = request.body;

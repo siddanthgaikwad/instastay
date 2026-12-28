@@ -16,9 +16,9 @@ function SignUp() {
   const navigate = useNavigate();
 
   const validatePassword = (value) => {
-    const regex = /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{6,}$/;
+    const regex = /^(?=.*[A-Za-z])(?=.*\d).{6,}$/;
     if (!regex.test(value)) {
-      return "Password must be 6+ characters with letters and numbers (no special chars).";
+      return "Password must be 6+ characters with letters and numbers. Special characters are allowed.";
     }
     return "";
   }

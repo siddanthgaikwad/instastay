@@ -20,6 +20,7 @@ import categoryRoutes from "./src/routes/Category.js";
 import bugRoutes from "./src/routes/Bug.js";
 import paymentRoutes from "./src/routes/Booking.js";
 import orderRoutes from "./src/routes/Order.js";
+import adminRoutes from "./src/routes/Admin.js";
 
 // Database
 connectToDb();
@@ -63,6 +64,7 @@ app.use("/api/category",categoryRoutes);
 app.use("/api/bugs",bugRoutes);
 app.use("/api/payment",paymentRoutes);
 app.use("/api/order",orderRoutes);
+app.use("/api/admin",adminRoutes);
 
 
 if (!process.env.VERCEL) {

@@ -10,34 +10,24 @@ const NextTrip = () => {
   const trips = [
     {
       image: Image1,
-      title: "Sydney’s 10 most fashionable 5 star hotels",
-      description:
-        "Browse the fastest growing tourism sector in the heart of Australia's tourism capital ....",
+      title: "Hyderabad city stays",
+      description: "Explore hotels near HITEC City, Banjara Hills and Hyderabad food streets.",
     },
     {
       image: Image2,
-      title: "Top cities for Vegan Travellers",
-      description:
-        "Top sites where you do not have to worry about being a vegan. Our tourist guide is here...",
+      title: "Goa beach escapes",
+      description: "Beach resorts and calm stays near Baga and Candolim.",
     },
     {
       image: Image3,
-      title: "World’s top destinations during and post covid timeline",
-      description:
-        "Pandemic is still intact and will be here for a longer time. Here’s where your next destination...",
+      title: "Jaipur heritage stays",
+      description: "Palace-style stays near Hawa Mahal, City Palace and Jantar Mantar.",
     },
   ];
 
   const handleOnClick = (index)=>{
-    if(trips[index].title.includes("Sydney")){
-      navigate("/top-sydney-details")
-    }
-    else if(trips[index].title.includes("Vegan")){
-      navigate("/top-vegan-cities")
-    }
-    else{
-      navigate("/top-destinations-pre-post-covid")
-    }
+    const slugs=["hyderabad","goa","jaipur"];
+    navigate(`/category/${slugs[index]}`);
   }
 
   return (

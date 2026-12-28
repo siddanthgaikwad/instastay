@@ -36,7 +36,7 @@ function Contact() {
         }
         catch (error) {
             // console.log("Error in contact page: ",error);
-            toast.error("Failed to report bug. Please try again.", error);
+            toast.error(error?.response?.data?.error || "Failed to report bug. Please try again.");
 
         }
         setIsLoading(false);
@@ -46,7 +46,7 @@ function Contact() {
         <>
             <div className="min-vh-100 fluid-container">
                 <div className="row justify-content-center">
-                    <h1 className="mt-5 mb-4 font-Raleway text-center">Report a Bug</h1>
+                    <h1 className="mt-5 mb-4 font-Raleway text-center">Contact & Report a Bug</h1><p className="text-center text-muted">Tell us what happened and we will track it in the admin portal.</p>
                     <div className="col-10 col-md-4 text-center bug-form-container">
                         <form onSubmit={handleSubmit} className="mt-3 mb-3 bug-form">
 
@@ -57,7 +57,7 @@ function Contact() {
                                     onChange={(e) => setName(e.target.value)}
                                     value={name}
                                     className="input-field"
-                                    placeholder="Name"
+                                    placeholder="Name" required
                                 />
                             </div>
 
@@ -68,7 +68,7 @@ function Contact() {
                                     onChange={(e) => setEmail(e.target.value)}
                                     value={email}
                                     className="input-field"
-                                    placeholder="Email"
+                                    placeholder="Email" required
                                 />
                             </div>
 
@@ -81,7 +81,7 @@ function Contact() {
                                     id="textarea"
                                     className="input-field"
                                     onChange={(e) => setBug(e.target.value)}
-                                    value={bug}
+                                    value={bug} required
                                 />
                             </div>
 

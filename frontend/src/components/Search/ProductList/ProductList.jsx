@@ -10,7 +10,7 @@ const ProductList = ({ products }) => {
             className="d-flex flex-column flex-md-row flex-wrap justify-content-md-center align-items-center w-100 gap-3"
         >
             {/* ProductsList */}
-            {(products || []).map((product) => (
+            {(!products || products.length===0) ? <div className="text-center py-5"><h3>No hotels found</h3><p>Try Hyderabad, Goa, Bengaluru, Mumbai, Delhi or Jaipur.</p><button className="btn btn-primary" onClick={()=>navigate("/discover")}>Discover all hotels</button></div> : (products || []).map((product) => (
                 <div
                     key={product?._id}
                     className="search-item-container"

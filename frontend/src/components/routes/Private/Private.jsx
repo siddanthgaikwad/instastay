@@ -1,50 +1,18 @@
 import "./Private.css"
-
 import {useEffect,useState} from "react"
 import {useAuth} from "../../../context/UserContext"
-import {Outlet} from "react-router-dom"
+import {Navigate,Outlet,useLocation} from "react-router-dom"
 import axios from "axios"
 import { CSpinner } from '@coreui/react'
-
 export default function PrivateRoute(){
-    const [ok, setOk] = useState(false);
-    const [auth] = useAuth();
-    // console.log("Auth from Private route : ",auth);
-    useEffect(()=>{
-        if(!auth?.token){
-            // console.log("No JWT token found");
-            setOk(false);
-            return;
-        }
-        const authCheck = async ()=>{
-                // console.log("Token being passed : ",auth?.token);
-                // console.log("Auth object: ",auth);
-                const res = await axios.get(`${import.meta.env.VITE_BASE_URL}/auth/api/user-auth`,{
-                    headers: {
-                        Authorization: `Bearer ${auth?.token}`,
-                    },
-                });
-
-                // setOk(res.data.ok);
-                // console.log("API response: ",res.data);
-                // console.log(res.data.ok);
-                if(res.data?.ok){
-                    setOk(true);
-                }
-                else{
-                    // console.log("Authorization check failed: response not ok");
-                    setOk(false);
-                }
-            
-        };
-        
-        authCheck();
-
-    },[auth?.token]);
-
-    return ok ? <Outlet /> : (
-        <div className="d-flex flex-column justify-content-center align-items-center min-vh-100">
-            <CSpinner />
-        </div>
-    );
+ const [status,setStatus]=useState("checking"); const [auth]=useAuth(); const location=useLocation();
+ useEffect(()=>{ let alive=true;
+  if(!auth?.token){setStatus("denied");return;}
+  axios.get(`${import.meta.env.VITE_BASE_URL}/auth/api/user-auth`,{headers:{Authorization:`Bearer ${auth.token}`},timeout:15000})
+   .then(res=>{if(alive)setStatus(res.data?.ok?"ok":"denied")})
+   .catch(()=>{if(alive)setStatus("denied")});
+  return()=>{alive=false};
+ },[auth?.token]);
+ if(status==="checking") return <div className="d-flex flex-column justify-content-center align-items-center min-vh-100"><CSpinner/><p className="mt-3">Checking login...</p></div>;
+ return status==="ok" ? <Outlet/> : <Navigate to="/login" replace state={{from:location.pathname}}/>;
 }

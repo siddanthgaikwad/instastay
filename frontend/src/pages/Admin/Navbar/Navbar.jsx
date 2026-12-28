@@ -3,7 +3,7 @@ import {FaUser, FaPlus, FaList, FaFolder, FaMap } from "react-icons/fa"
 import {Link} from "react-router-dom"
 
 const navbarMenu = [
-  { id: 1, name: "Admin Details", link: "/admin/details", icon: <FaUser /> },
+  { id: 1, name: "Overview", link: "/admin/details", icon: <FaUser /> },
   { id: 2, name: "Create Post", link: "/admin/create-post", icon: <FaPlus /> },
   { id: 3, name: "All Posts", link: "/admin/all-post", icon: <FaList /> },
   {
@@ -12,7 +12,9 @@ const navbarMenu = [
     link: "/admin/create-category",
     icon: <FaFolder />,
   },
-  { id: 5, name: "All Orders", link: "/admin/all-booking", icon: <FaMap /> },
+  { id: 5, name: "Orders & Bookings", link: "/admin/all-booking", icon: <FaMap /> },
+  { id: 6, name: "Users", link: "/admin/users", icon: <FaUser /> },
+  { id: 7, name: "Bug Reports", link: "/admin/bugs", icon: <FaList /> },
 ];
 
 const Navbar = ()=>{

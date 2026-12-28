@@ -24,7 +24,7 @@ const AuthProvider = ({children})=>{
             }
             catch(error){
                 // console.error("Error parsing auth data from local storage: ", error);
-                toast.error(error)
+                toast.error("Could not restore login session.")
             }
         }
         else{

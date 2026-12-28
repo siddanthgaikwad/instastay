@@ -9,12 +9,13 @@ import {
 from "../controller/Category.js";
 
 
+import {requireSignIn,isAdmin} from "../middlewares/Auth.js";
 const app = express.Router();
 
-app.post('/create-category', createCategoryController);
+app.post('/create-category', requireSignIn, isAdmin, createCategoryController);
 app.get("/get-category", getAllCategoryController);
-app.put("/update-category/:id", updateCategoryController);
-app.delete("/delete-category/:id",deleteCategoryController);
+app.put("/update-category/:id", requireSignIn, isAdmin, updateCategoryController);
+app.delete("/delete-category/:id",requireSignIn,isAdmin,deleteCategoryController);
 app.get("/single-category/:slug",singleCategoryController);
 
 

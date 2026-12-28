@@ -90,11 +90,9 @@ const Products = ()=>{
     }   
 
     const handleAddToCart = ()=>{
-        if(postDetails?.isAvailable){
-            setCart([...cart, postDetails]);
-            localStorage.setItem("cart",JSON.stringify([...cart, postDetails]));
-            toast.success("Added to cart");
-        }
+        if(!postDetails?.isAvailable){ toast.error("This hotel is reserved."); return; }
+        if(cart.some(item=>item._id===postDetails._id)){ toast.info("Already in cart"); navigate("/cart"); return; }
+        const nextCart=[...cart,postDetails]; setCart(nextCart); localStorage.setItem("cart",JSON.stringify(nextCart)); toast.success("Added to cart");
     }
 
     if(loading){

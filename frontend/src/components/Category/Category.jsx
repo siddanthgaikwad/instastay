@@ -8,33 +8,27 @@ import {toast} from "react-toastify";
 const Category = ()=>{
     const params = useParams();
     const [categories, setCategories] = useState([]);
+    const [loading,setLoading]=useState(true);
+    const [error,setError]=useState("");
     const navigate = useNavigate();
     const title = params.slug.charAt(0).toUpperCase()+params.slug.slice(1);
     // console.log("Categories : ",categories);
     const fetchCategory = async ()=>{
-        
+        setLoading(true); setError("");
         try{
             const response = await axios.get(`${import.meta.env.VITE_BASE_URL}/api/category/single-category/${params.slug}`);
             // console.log("Single Category details : ",response.data);
-            setCategories(response.data.post);
+            setCategories(response.data.post || []);
         }
         catch(error){
             // console.log("Error while fetching Category : ",error);
-            toast.error("Error while fetching the Category. Please try again.")
-        }
+            setError("Could not load this category."); toast.error("Error while fetching the category. Please try again.")
+        } finally { setLoading(false); }
     }
+    useEffect(()=>{ fetchCategory(); },[params.slug]);
 
-    useEffect(()=>{
-        fetchCategory();
-    },[]);
-
-    if(categories.length<1){
-        return(
-            <div className="d-flex flex-column justify-content-center align-items-center min-vh-100">
-                <CSpinner />
-            </div>
-        )
-    }
+    if(loading){ return <div className="d-flex flex-column justify-content-center align-items-center min-vh-100"><CSpinner/><p className="mt-3">Loading hotels...</p></div> }
+    if(error || categories.length<1){ return <div className="d-flex flex-column justify-content-center align-items-center min-vh-100 text-center px-3"><h1>{title}</h1><p>{error || "No hotels found in this category yet."}</p><button className="btn btn-primary" onClick={()=>navigate("/discover")}>Discover hotels</button></div> }
     return(
         <div className="container">
             {/* <div className="row"> */}

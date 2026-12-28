@@ -37,7 +37,7 @@ function Login() {
             })
             localStorage.setItem("auth",JSON.stringify(response.data));
             setIsLoading(false);
-            navigate('/')
+            navigate(auth?.user?.role === 'admin' ? '/admin' : (response.data?.user?.role === 'admin' ? '/admin' : '/'))
         }
         catch(error){
           const backendError = error.response?.data?.error || error.response?.data.message || "Something went wrong.Please try again.";
@@ -47,7 +47,7 @@ function Login() {
             toast.error(backendError);
         }
         finally{
-            setTimeOut(() => setIsLoading(false), 300);
+            setTimeout(() => setIsLoading(false), 300);
         }
     }
    
@@ -114,9 +114,9 @@ function Login() {
                     checked={isChecked}
                     onChange = {()=>setIsChecked(!isChecked)}
                 />
-                  {" "}Remember me for 30 days
+                  {" "}Remember me
                 </label>
-                <a href="#" className="forget-password">Forgot password?</a>
+                <Link to="/contact-us" className="forget-password">Forgot password? Contact support</Link>
               </div>
                  {
                     error && <p className="text-danger">*{error}</p>

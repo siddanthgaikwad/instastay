@@ -5,13 +5,14 @@ import JWT from 'jsonwebtoken';
 export const registerController = async(request,response)=>{
     try{
         const {name,email,password} = request.body;
-        if(!email || !password){
+        if(!name || !email || !password){
             return response.status(400).json({
                 error : "Please fill all the required details"
             })
         };
 
-        const user = await UserModel.findOne({email});
+        const normalizedEmail = email.trim().toLowerCase();
+        const user = await UserModel.findOne({email: normalizedEmail});
         if(user){
             return response.status(400).json({
                 error : "User already exists"
@@ -21,8 +22,8 @@ export const registerController = async(request,response)=>{
         const hashedPassword = await bcrypt.hash(password,10);
 
         const newUser = new UserModel({
-            name,
-            email,
+            name: name.trim(),
+            email: normalizedEmail,
             password : hashedPassword
         });
         await newUser.save();
@@ -54,7 +55,7 @@ export const loginController = async(request,response)=>{
             })
         }
 
-        const user = await UserModel.findOne({email})
+        const user = await UserModel.findOne({email: email.trim().toLowerCase()})
         if(!user){
             return response.status(400).json({
                 error: "Invalid user details"

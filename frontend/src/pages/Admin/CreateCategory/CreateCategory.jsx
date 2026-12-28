@@ -5,11 +5,12 @@ import "./CreateCategory.css";
 import MobileNavBar from "../MobileNavBar/MobileNavBar";
 import { CSpinner } from "@coreui/react";
 import { toast } from "react-toastify";
+import {useAuth} from "../../../context/UserContext";
 
 const CreateCategory = () => {
   const [categories, setCategories] = useState([]);
   const [categoryName, setCategoryName] = useState("");
-  const [editId, setEditId] = useState(null);
+  const [editId, setEditId] = useState(null); const [auth]=useAuth(); const [loading,setLoading]=useState(true);
 
   const fetchCategories = async () => {
     try {
@@ -17,16 +18,13 @@ const CreateCategory = () => {
         `${import.meta.env.VITE_BASE_URL}/api/category/get-category`
       );
       // console.log("CreatePost fetch response : ", response.data);
-      setCategories(response.data.categories);
+      setCategories(response.data.categories || []);
     } catch (error) {
-      // console.log("Error fetching categories:", error);
-      toast.error(error);
+      toast.error("Could not load categories.");
     }
   };
 
-  useEffect(() => {
-    fetchCategories();
-  }, []);
+  useEffect(() => { fetchCategories().finally(()=>setLoading(false)); }, []);
 
   // Handle Edit
   const handleEdit = (id, name) => {
@@ -37,13 +35,12 @@ const CreateCategory = () => {
   // Handle deleting a category
   const handleDelete = async (id) => {
     try {
-      await axios.delete(
-        `${import.meta.env.VITE_BASE_URL}/api/category/delete-category/${id}`
-      );
+      if(!window.confirm("Delete this category?")) return;
+      await axios.delete(`${import.meta.env.VITE_BASE_URL}/api/category/delete-category/${id}`,{headers:{Authorization:`Bearer ${auth?.token}`}}); toast.success("Category deleted");
       fetchCategories(); //Refresh categories after deletion
     } catch (error) {
       // console.error("Error while deleting category : ", error);
-      toast.error("Error while deleting the category.",error);
+      toast.error("Error while deleting the category.");
     }
   };
 
@@ -55,28 +52,20 @@ const CreateCategory = () => {
     try {
       if (editId) {
         // Update category
-        await axios.put(
-          `${
-            import.meta.env.VITE_BASE_URL
-          }/api/category/update-category/${editId}`,
-          { name: categoryName }
-        ); 
+        await axios.put(`${import.meta.env.VITE_BASE_URL}/api/category/update-category/${editId}`,{name:categoryName},{headers:{Authorization:`Bearer ${auth?.token}`}}); toast.success("Category updated");
       } else {
         // Create new category
-        await axios.post(
-          `${import.meta.env.VITE_BASE_URL}/api/category/create-category`,
-          { name: categoryName }
-        );
+        await axios.post(`${import.meta.env.VITE_BASE_URL}/api/category/create-category`,{name:categoryName},{headers:{Authorization:`Bearer ${auth?.token}`}}); toast.success("Category created");
       }
       setCategoryName("");
       setEditId(null);
       fetchCategories();
     } catch (error) {
-      console.error("Error adding/updating category:", error);
+      toast.error(error?.response?.data?.message || "Could not save category.");
     }
   };
 
-  if(categories.length<1){
+  if(loading){
     return(
       <div className="d-flex align-items-center justify-content-center min-vh-100">
         <CSpinner />

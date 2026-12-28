@@ -14,19 +14,10 @@ export const createOrderController = async (request, response) => {
         } = request.body;
 
         if(!user_id || !customerName || !amount || !date){
-            return response.status(400).json({
-                success : false,
-                message : "All fields are required",
-                error : error.message,
-            });
+            return response.status(400).json({success:false,message:"All fields are required"});
         }
-
-        if(postId.length === 0){
-            response.status(400).json({
-                success : false,
-                message : "Atleast one post should be selected.",
-                error : error.message,
-            });
+        if(!Array.isArray(postId) || postId.length === 0){
+            return response.status(400).json({success:false,message:"At least one hotel should be selected."});
         }
 
         const postedData = new Order({
@@ -62,11 +53,7 @@ export const getAllOrdersController = async (request, response) => {
         const user_id = request.query.user_id;
         // console.log(user_id);
         if(!user_id){
-            return response.status(400).json({
-                success: false,
-                message : "Invalid User.",
-                error,
-            });
+            return response.status(400).json({success:false,message:"Invalid user."});
         }
 
         const userActivity = await Order.find({userId : user_id});
@@ -86,9 +73,9 @@ export const getAllOrdersController = async (request, response) => {
 
     } catch (error) {
         response.status(500).send({
-            success : true,
-            message : "Cannot fetch the Orders Data",
-            error,
+            success : false,
+            message : "Cannot fetch orders data",
+            error: error.message,
         })
     }
 }
@@ -105,7 +92,7 @@ export const currentOrdersController = async (request , response) => {
         }
 
         const jwtToken = authHeader.split(" ")[1];
-        console.log("JWT token : ",jwtToken);
+        
 
         let decoded;
         try {
@@ -138,9 +125,7 @@ export const currentOrdersController = async (request , response) => {
                                             });
         
         if(!userOrders || userOrders.length===0){
-            return response.status(404).send({
-                message : "No orders found"
-            })
+            return response.status(200).send({success:true,message:"No orders found",filteredOrders:[]})
         }
 
         const filteredOrders = userOrders.filter((order) => order.postId.length>0);
