@@ -1,5 +1,6 @@
 import cloudinary from "../config/Cloudinary.js";
 import Post from "../models/Post.js";
+import Category from "../models/Category.js";
 import slug from "slugify";
 
 export const createPostController = async (request, response) => {
@@ -18,7 +19,8 @@ export const createPostController = async (request, response) => {
       facilities,
     } = request.body;
 
-    const files = request.files?.images;
+    const uploaded = request.files?.images;
+    const files = Array.isArray(uploaded) ? uploaded : uploaded ? [uploaded] : [];
     // console.log("Files", files);
 
     // Validation
@@ -47,7 +49,7 @@ export const createPostController = async (request, response) => {
       });
     }
 
-    if (!files || files.length < 3) {
+    if (!files || files.length !== 3) {
       return response.status(400).json({
         message: "You must provide 3 images",
       });
@@ -56,7 +58,8 @@ export const createPostController = async (request, response) => {
     const imageUrls = [];
     try{
       for (const file of files) {
-        const result = await cloudinary.uploader.upload(file.tempFilePath, {
+        const source = file.tempFilePath || `data:${file.mimetype};base64,${file.data.toString("base64")}`;
+        const result = await cloudinary.uploader.upload(source, {
           folder: "hotels",
         });
         imageUrls.push(result.secure_url);
@@ -64,11 +67,11 @@ export const createPostController = async (request, response) => {
     }
     catch(error){
       // console.log("Cloudinary error : ",error);
-      response.status(500).send({
+      return response.status(500).send({
         success : false,
-        message: "Error  uploading files",
-        error,
-      })
+        message: "Error uploading files",
+        error: error.message,
+      });
     }
 
     const newPost = new Post({
@@ -286,17 +289,16 @@ export const getRelatedPostController = async (request, response)=>{
 export const searchProductController  = async (request, response)=> {
   try{
     const {keyword} = request.params;
-    const words = keyword.split(" ");
+    const escaped = keyword.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const words = escaped.split(" ").filter(Boolean);
     const regexString = words.join("|");
+    const categories = await Category.find({name: {$regex: escaped, $options: "i"}}).select("_id");
     const results = await Post.find({
       $or: [
-        {title: {$regex: keyword, $options: "i"}},
-        {
-          description: {
-            $regex: regexString,
-            $options: "i",
-          },
-        },
+        {title: {$regex: escaped, $options: "i"}},
+        {hotelLocation: {$regex: escaped, $options: "i"}},
+        {description: {$regex: regexString, $options: "i"}},
+        {category: {$in: categories.map((category) => category._id)}},
       ],
     })
       .select("title hotelLocation images description slug")

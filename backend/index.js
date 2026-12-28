@@ -28,7 +28,7 @@ const app = express();
 app.use(express.json())
 app.use(morgan('dev'))
 app.use(cors());
-app.use(fileUpload({useTempFiles : true}))
+app.use(fileUpload({useTempFiles: true, tempFileDir: '/tmp/', createParentPath: true, limits: {fileSize: 10 * 1024 * 1024}}))
 
 
 
@@ -39,8 +39,11 @@ app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({extended: true}));
 
 app.get("/",(request,response)=>{
-    // console.log("Welcome");
-    response.send("Welcome");
+    response.json({success: true, message: "Welcome to InstaStay API"});
+});
+
+app.get("/health",(request,response)=>{
+    response.json({success: true, status: "ok"});
 });
 
 // Routes
@@ -52,6 +55,10 @@ app.use("/api/payment",paymentRoutes);
 app.use("/api/order",orderRoutes);
 
 
-app.listen(PORT, ()=>{
-    console.log(`Server is running http://localhost:${PORT}`);
-})
+if (!process.env.VERCEL) {
+    app.listen(PORT, ()=>{
+        console.log(`Server is running http://localhost:${PORT}`);
+    });
+}
+
+export default app;

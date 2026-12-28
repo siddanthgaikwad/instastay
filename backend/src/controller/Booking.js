@@ -5,7 +5,13 @@ import jwt from "jsonwebtoken";
 import User from "../models/User.js";
 import mongoose from "mongoose";
 
-const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
+const getStripe = () => {
+    const key = process.env.STRIPE_SECRET_KEY;
+    if (!key || key.includes("placeholder") || key.includes("replace")) {
+        return null;
+    }
+    return new Stripe(key);
+};
 
 export const CreatePaymentIntentController = async (request, response)=>{
     try {
@@ -16,6 +22,14 @@ export const CreatePaymentIntentController = async (request, response)=>{
                 success : false,
                 message: "All values are required",
             })
+        }
+
+        const stripe = getStripe();
+        if (!stripe) {
+            return response.status(503).json({
+                success: false,
+                message: "Stripe test payments are not configured yet",
+            });
         }
 
         const paymentIntent = await stripe.paymentIntents.create({
@@ -197,21 +211,16 @@ export const getBookingsController = async (request, response) => {
 export const searchBookingsController = async (request, response) => {
     try {
         const {keyword} = request.params;
+        const escaped = keyword.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        const words = escaped.split(" ").filter(Boolean);
 
-        const words = keyword.split(" ");
-
-        // Build the query to match any word in description
         const results = await Post.find({
             $or: [
-                {title: {$regex: keyword, $options: "i"}},
-                {
-                    description: {
-                        $regex: words.join("|"), //Matches any of the words
-                        $options: "i", //case-insensitive
-                    },
-                },
+                {title: {$regex: escaped, $options: "i"}},
+                {hotelLocation: {$regex: escaped, $options: "i"}},
+                {description: {$regex: words.join("|"), $options: "i"}},
             ],
-        }).select("title hotelLocation images description");
+        }).select("title hotelLocation images description slug");
 
         response.json(results);
 
