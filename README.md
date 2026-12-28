@@ -9,13 +9,13 @@ InstaStay is a full-stack MERN hotel booking platform built by **Gaikwad Siddant
 - **Example hotel:** https://instastay-frontend.vercel.app/product/deccan-pearl-suites
 - **Example category:** https://instastay-frontend.vercel.app/category/goa
 
-The live demo is seeded with demo hotels across Hyderabad, Goa, Bengaluru, Mumbai, Delhi and Jaipur so recruiters can immediately browse categories, open hotel details and test search/auth flows.
+The live demo is seeded with 12 demo hotels across Hyderabad, Goa, Bengaluru, Mumbai, Delhi and Jaipur so recruiters can immediately browse categories, open hotel details and test search/auth flows.
 
 ## ✨ Features
 
 - Browse popular hotels and destination categories
 - Hotel detail pages with 3 images, location, price, guests, nearby areas and facilities
-- Search hotels by title/description keywords
+- Search hotels by city, location, category, title or description keywords
 - User signup/login with JWT authentication
 - Wishlist/cart flow
 - Booking and order history flow
