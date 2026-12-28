@@ -1,4 +1,4 @@
-import {Navigate,Route,Routes} from 'react-router-dom';
+import {Navigate,Route,Routes,useLocation} from 'react-router-dom';
 import NavBar from "./components/NavBar/NavBar";
 import Login from './pages/Login/Login';
 import SignUp from './pages/SignUp/SignUp';
@@ -34,9 +34,10 @@ import Activities from './pages/Activities/Activities';
 import 'react-toastify/dist/ReactToastify.css';
 
 function App(){
+  const location=useLocation(); const isAdminPage=location.pathname.startsWith('/admin');
   return(
     <>
-      <NavBar/>
+      {!isAdminPage && <NavBar/>}
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/login" element={<Login /> } />
@@ -79,8 +80,7 @@ function App(){
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
 
-      <Advertisement />
-      <Footer />
+      {!isAdminPage && <><Advertisement /><Footer /></>}
     </>
   )
 }
