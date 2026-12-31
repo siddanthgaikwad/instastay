@@ -1,6 +1,16 @@
 node_modules/
-.env
-backend/.env
-frontend/.env
+dist/
+build/
+coverage/
+*.log
+.vercel/
 .DS_Store
 Thumbs.db
+
+# Environment variables (keep only the .env.example templates)
+.env
+.env.*
+!.env.example
+!**/.env.example
+backend/.env
+frontend/.env
